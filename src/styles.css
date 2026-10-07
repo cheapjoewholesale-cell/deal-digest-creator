@@ -109,3 +109,16 @@
   }
   h1, h2, h3 { font-family: var(--font-display); }
 }
+
+@utility glass { background: color-mix(in oklab, var(--color-background) 14%, transparent); backdrop-filter: blur(14px); border: 1px solid color-mix(in oklab, var(--color-primary-foreground) 25%, transparent); }
+@utility text-gradient { background: linear-gradient(90deg, var(--color-secondary), var(--color-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.map-pin { width: 34px; height: 34px; border-radius: 9999px; display: grid; place-items: center; font: 800 13px var(--font-sans); background: var(--color-primary); color: var(--color-primary-foreground); border: 3px solid var(--color-secondary); box-shadow: var(--shadow-ticket); transition: transform .2s; }
+.map-pin-active { transform: scale(1.35); background: var(--color-secondary); color: var(--color-secondary-foreground); border-color: var(--color-primary); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes floaty { 50% { transform: translateY(-10px) rotate(-2deg); } }
+@utility animate-rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+@utility animate-marquee { animation: marquee 30s linear infinite; }
+@utility animate-floaty { animation: floaty 6s ease-in-out infinite; }
