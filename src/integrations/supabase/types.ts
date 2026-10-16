@@ -14,13 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      virtual_passes: {
+        Row: {
+          activated_at: string | null
+          activation_deadline: string
+          created_at: string
+          expires_at: string | null
+          failed_attempts: number
+          holder_name: string
+          id: string
+          locked_until: string | null
+          pass_number: string
+          payment_status: string
+          pin_hash: string
+        }
+        Insert: {
+          activated_at?: string | null
+          activation_deadline?: string
+          created_at?: string
+          expires_at?: string | null
+          failed_attempts?: number
+          holder_name: string
+          id?: string
+          locked_until?: string | null
+          pass_number: string
+          payment_status?: string
+          pin_hash: string
+        }
+        Update: {
+          activated_at?: string | null
+          activation_deadline?: string
+          created_at?: string
+          expires_at?: string | null
+          failed_attempts?: number
+          holder_name?: string
+          id?: string
+          locked_until?: string | null
+          pass_number?: string
+          payment_status?: string
+          pin_hash?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      activate_virtual_pass: {
+        Args: { p_hash: string; p_number: string }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
