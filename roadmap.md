@@ -1,5 +1,5 @@
 # Website updates
-- [ ] Check page and map; fix selection, filtering and small-screen issues.
-- [ ] Add custom-tour enquiry section.
-- [ ] Add places-to-stay section without inventing confirmed properties.
-- [ ] Verify interactions, PDF link and desktop/mobile layouts.
+- [x] Check page and map; replace blocked tiles, fix selection, filtering and small-screen issues.
+- [x] Add custom-tour enquiry section.
+- [x] Add places-to-stay section without inventing confirmed properties.
+- [x] Verify interactions, PDF link and desktop/mobile layouts.

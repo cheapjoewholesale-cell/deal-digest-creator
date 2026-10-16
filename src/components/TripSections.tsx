@@ -27,7 +27,7 @@ export function TripSections() {
             ["Waterfalls & nature", "Freshwater pools, rainforest walks and a little adventure. Choose the pace that suits your group."],
             ["Food & island culture", "Build a day around Jamaican flavours, local markets and the stories behind the places."],
             ["Coast & easy-going days", "Beach time, scenic stops and room to linger. A gentler itinerary for your own group."],
-          ].map(([name, copy]) => <article key={name} className="rounded-lg border border-border bg-card p-6">
+          ].map(([name = "Custom tour", copy]) => <article key={name} className="rounded-lg border border-border bg-card p-6">
             <Compass className="size-6 text-primary" /><h3 className="mt-4 text-2xl font-bold">{name}</h3><p className="mt-3 text-muted-foreground">{copy}</p>
             <Button variant="link" className="mt-4 h-auto whitespace-normal px-0 text-left" onClick={() => openRequest(name)}>Plan this tour <ArrowUpRight /></Button>
           </article>)}
@@ -49,7 +49,7 @@ export function TripSections() {
             ["Hotels & resorts", "For a serviced stay", "Ocho Rios & the St Ann coast", "Consider beach access, meal plans and transfer costs when comparing your options."],
             ["Villas & apartments", "For space and independence", "Ocho Rios & nearby communities", "Look for the bedrooms, kitchen facilities and shared or private spaces your group needs."],
             ["Guesthouses & small stays", "For a smaller-scale base", "Town, coast or countryside", "Compare the location, transport options and amenities before choosing your stay."],
-          ].map(([name, tagline, area, copy]) => <article key={name} className="rounded-lg border border-border bg-card p-6">
+          ].map(([name = "Places to stay", tagline, area, copy]) => <article key={name} className="rounded-lg border border-border bg-card p-6">
             <Palmtree className="size-6 text-primary" /><p className="mt-4 text-xs font-semibold uppercase text-muted-foreground">{tagline}</p><h3 className="mt-2 text-2xl font-bold">{name}</h3>
             <p className="mt-3 flex items-center gap-2 text-sm text-primary"><MapPin className="size-4 shrink-0" />{area}</p><p className="mt-3 text-muted-foreground">{copy}</p>
             <Button variant="link" className="mt-4 h-auto whitespace-normal px-0 text-left" onClick={() => openRequest(name)}>Prepare a stay enquiry <ArrowUpRight /></Button>
