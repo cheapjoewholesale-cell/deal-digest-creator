@@ -1,5 +1,7 @@
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState, useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { TripSections } from "@/components/TripSections";
 import hero from "@/assets/hero.jpg";
 import { offers, categories, type Category } from "@/lib/offers";
 
@@ -19,7 +21,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const BUY_URL = "https://wa.me/18760000000?text=I%27d%20like%20to%20buy%20the%20Jamaica%20Explorer%20Pass";
 const PDF = "/downloads/Jamaica_Explorer_Coupon_Book.pdf";
 const PRICE = 3995;
 const fmt = (n: number) => "J$" + n.toLocaleString("en-US");
@@ -36,22 +37,29 @@ const faqs = [
 function Index() {
   const [cat, setCat] = useState<"All" | Category>("All");
   const [active, setActive] = useState<string | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
   const [picked, setPicked] = useState<string[]>(["Seaside Jerk Shack", "Coconut Grove Grill", "Falls Adventure Park", "Reef Glass-Bottom Boat"]);
   const shown = useMemo(() => offers.filter((o) => cat === "All" || o.cat === cat), [cat]);
   const total = offers.filter((o) => picked.includes(o.name)).reduce((s, o) => s + o.save, 0);
   const net = total - PRICE;
   const toggle = (n: string) => setPicked((p) => (p.includes(n) ? p.filter((x) => x !== n) : [...p, n]));
+  const selectDeal = (name: string) => {
+    setActive(name);
+    const container = listRef.current;
+    const card = container?.querySelector<HTMLElement>(`[data-offer="${name}"]`);
+    if (container && card) container.scrollTo({ top: card.offsetTop - container.offsetTop, behavior: "smooth" });
+  };
 
   return (
     <main className="overflow-x-hidden">
       {/* HERO */}
-      <section className="relative min-h-[100svh] overflow-hidden">
+      <section className="relative min-h-[88svh] overflow-hidden">
         <img src={hero} alt="Ocho Rios coastline and waterfalls at sunset" width={1600} height={1008} className="absolute inset-0 h-full w-full scale-105 object-cover" />
         <div className="absolute inset-0 bg-hero" />
         <nav className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-5 text-primary-foreground">
           <span className="font-display text-xl font-extrabold">Jamaica Explorer</span>
           <div className="hidden gap-6 text-sm font-semibold md:flex">
-            <a href="#map">Map</a><a href="#calc">Savings</a><a href="#faq">FAQ</a>
+            <a href="#map">Map</a><a href="#calc">Savings</a><a href="#tours">Custom tours</a><a href="#stays">Places to stay</a><a href="#faq">FAQ</a>
           </div>
           <a href="#buy" className="rounded-full bg-secondary px-5 py-2 text-sm font-bold text-secondary-foreground">Get the pass</a>
         </nav>
@@ -96,26 +104,27 @@ function Index() {
           </div>
           <div className="flex flex-wrap gap-2">
             {categories.map((c) => (
-              <button key={c} onClick={() => setCat(c)} className={`rounded-full px-4 py-2 text-sm font-bold transition ${cat === c ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-border"}`}>{c}</button>
+              <Button key={c} aria-pressed={cat === c} onClick={() => { setCat(c); setActive(null); }} className={`rounded-full px-4 py-2 text-sm font-bold transition ${cat === c ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-border"}`}>{c}</Button>
             ))}
           </div>
         </div>
+        <p className="mt-4 text-sm text-muted-foreground">Sample offers and approximate locations — vendors and addresses are not yet verified.</p>
         <div className="mt-8 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
           <div className="relative z-0 h-[420px] overflow-hidden rounded-3xl border border-border shadow-ticket lg:h-[560px]">
             <ClientOnly fallback={<div className="h-full w-full animate-pulse bg-muted" />}>
               <Suspense fallback={<div className="h-full w-full animate-pulse bg-muted" />}>
-                <DealsMap offers={shown} active={active} onSelect={setActive} />
+                <DealsMap offers={shown} active={active} onSelect={selectDeal} />
               </Suspense>
             </ClientOnly>
           </div>
-          <div className="grid max-h-[560px] gap-3 overflow-y-auto pr-1">
+          <div ref={listRef} className="relative grid max-h-[560px] gap-3 overflow-y-auto pr-1">
             {shown.map((o) => (
-              <button key={o.name} onMouseEnter={() => setActive(o.name)} onClick={() => setActive(o.name)} className={`rounded-2xl border p-4 text-left transition ${active === o.name ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary"}`}>
+              <Button key={o.name} data-offer={o.name} aria-pressed={active === o.name} variant="ghost" onClick={() => selectDeal(o.name)} className={`block h-auto whitespace-normal rounded-2xl border p-4 text-left transition ${active === o.name ? "border-primary bg-primary text-primary-foreground hover:bg-primary" : "border-border bg-card hover:border-primary"}`}>
                 <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider opacity-80"><span>{emoji[o.cat]} {o.cat}</span><span>save ~{fmt(o.save)}</span></div>
                 <div className="mt-1 font-display text-xl font-bold">{o.name}</div>
                 <div className="text-sm">{o.deal}</div>
                 <div className="mt-1 text-xs opacity-70">📍 {o.area}</div>
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -130,9 +139,9 @@ function Index() {
             <p className="mt-3 opacity-80">Tap the deals you'd actually use.</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {offers.map((o) => (
-                <button key={o.name} onClick={() => toggle(o.name)} className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${picked.includes(o.name) ? "border-secondary bg-secondary text-secondary-foreground" : "border-primary-foreground/30 hover:border-secondary"}`}>
+                <Button key={o.name} aria-pressed={picked.includes(o.name)} variant="ghost" onClick={() => toggle(o.name)} className={`h-auto whitespace-normal rounded-full border px-4 py-2 text-sm font-semibold transition ${picked.includes(o.name) ? "border-secondary bg-secondary text-secondary-foreground hover:bg-secondary" : "border-primary-foreground/30 hover:border-secondary"}`}>
                   {emoji[o.cat]} {o.name}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -149,6 +158,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <TripSections />
 
       {/* HOW */}
       <section className="mx-auto max-w-6xl px-6 py-20">
@@ -196,7 +207,8 @@ function Index() {
               <li key={x} className="flex gap-3"><span className="text-secondary">✓</span>{x}</li>
             ))}
           </ul>
-          <a href={BUY_URL} target="_blank" rel="noreferrer" className="mt-8 inline-block rounded-full bg-secondary px-10 py-4 text-lg font-bold text-secondary-foreground transition hover:scale-105">Buy the pass</a>
+          <Button disabled variant="secondary" className="mt-8 h-auto whitespace-normal rounded-full px-8 py-4 text-lg font-bold">Ordering coming soon</Button>
+          <p className="mt-3 text-sm">Checkout and our WhatsApp contact are not yet connected.</p>
           <a href={PDF} target="_blank" rel="noreferrer" className="mt-4 block text-sm underline opacity-80">Preview the coupon book</a>
         </div>
       </section>

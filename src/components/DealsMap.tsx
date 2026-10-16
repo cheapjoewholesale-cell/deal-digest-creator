@@ -1,6 +1,7 @@
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import { useEffect, useRef } from "react";
 import type { Offer } from "@/lib/offers";
 
 const icon = (cat: string, active: boolean) =>
@@ -11,19 +12,37 @@ const icon = (cat: string, active: boolean) =>
     iconAnchor: [17, 17],
   });
 
+function MapUpdates({ offers, active }: { offers: Offer[]; active: string | null }) {
+  const map = useMap();
+  useEffect(() => {
+    if (offers.length) map.fitBounds(L.latLngBounds(offers.map((o) => [o.lat, o.lng])), { padding: [40, 40], maxZoom: 14 });
+  }, [map, offers]);
+  useEffect(() => {
+    const selected = offers.find((o) => o.name === active);
+    if (selected) map.panTo([selected.lat, selected.lng]);
+  }, [map, offers, active]);
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
+  return null;
+}
+
+function DealMarker({ offer, active, onSelect }: { offer: Offer; active: boolean; onSelect: (n: string) => void }) {
+  const marker = useRef<L.Marker | null>(null);
+  useEffect(() => { if (active) marker.current?.openPopup(); else marker.current?.closePopup(); }, [active]);
+  return <Marker ref={marker} position={[offer.lat, offer.lng]} icon={icon(offer.cat, active)} title={offer.name} alt={offer.name} eventHandlers={{ click: () => onSelect(offer.name) }}>
+    <Popup><strong>{offer.name}</strong><br />{offer.deal}<br /><span>Approximate sample location</span></Popup>
+  </Marker>;
+}
+
 export default function DealsMap({ offers, active, onSelect }: { offers: Offer[]; active: string | null; onSelect: (n: string) => void }) {
   return (
     <MapContainer center={[18.405, -77.11]} zoom={13} scrollWheelZoom={false} className="h-full w-full">
-      <TileLayer attribution="&copy; OpenStreetMap" url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png" />
-      {offers.map((o) => (
-        <Marker key={o.name} position={[o.lat, o.lng]} icon={icon(o.cat, active === o.name)} eventHandlers={{ click: () => onSelect(o.name) }}>
-          <Popup>
-            <strong>{o.name}</strong>
-            <br />
-            {o.deal}
-          </Popup>
-        </Marker>
-      ))}
+      <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
+      <MapUpdates offers={offers} active={active} />
+      {offers.map((o) => <DealMarker key={o.name} offer={o} active={active === o.name} onSelect={onSelect} />)}
     </MapContainer>
   );
 }
