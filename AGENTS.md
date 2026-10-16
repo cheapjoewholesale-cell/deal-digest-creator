@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep Leaflet in the lazily imported browser-only map module; shared page data must remain SSR-safe.
+- Keep tour and accommodation presentation in TripSections; enquiries remain client-only drafts until a real booking contact is connected.
