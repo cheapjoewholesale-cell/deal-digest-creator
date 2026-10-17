@@ -15,7 +15,7 @@ export function TripSections() {
   return <>
     <section id="tours" className="bg-background py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="text-sm font-bold uppercase text-primary">Beyond the coupon book</p>
+        <p className="text-sm font-bold uppercase text-primary">Beyond the virtual card</p>
         <h2 className="mt-2 text-4xl font-extrabold md:text-5xl">Custom tours. Your kind of Jamaica.</h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">Waterfalls, island flavours or a slow day by the sea — start with what you love, then shape a trip around it.</p>
         <figure className="mt-8">
@@ -39,16 +39,16 @@ export function TripSections() {
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-sm font-bold uppercase text-primary">Make yourself at home</p>
         <h2 className="mt-2 text-4xl font-extrabold md:text-5xl">Places to stay</h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">Find your base in Ocho Rios & St Ann — close to the coast, the town or a quieter corner of the island.</p>
+        <p className="mt-4 max-w-2xl text-muted-foreground">Find your base in Jamaica — close to the coast, the town or a quieter corner of the island.</p>
         <figure className="mt-8">
           <img src={stayImage} alt="Illustrative seaside villa terrace overlooking the Caribbean" width={1536} height={1024} loading="lazy" className="aspect-[21/9] w-full rounded-lg object-cover max-sm:aspect-[4/3]" />
           <figcaption className="mt-2 text-xs text-muted-foreground">Illustrative accommodation image · Not a listed or bookable property.</figcaption>
         </figure>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {[
-            ["Hotels & resorts", "For a serviced stay", "Ocho Rios & the St Ann coast", "Consider beach access, meal plans and transfer costs when comparing your options."],
-            ["Villas & apartments", "For space and independence", "Ocho Rios & nearby communities", "Look for the bedrooms, kitchen facilities and shared or private spaces your group needs."],
-            ["Guesthouses & small stays", "For a smaller-scale base", "Town, coast or countryside", "Compare the location, transport options and amenities before choosing your stay."],
+            ["Hotels & resorts", "For a serviced stay", "Montego Bay · Negril · Ocho Rios", "Consider beach access, meal plans and transfer costs when comparing your options."],
+            ["Villas & apartments", "For space and independence", "North coast · South coast · Kingston", "Look for the bedrooms, kitchen facilities and shared or private spaces your group needs."],
+            ["Guesthouses & small stays", "For a smaller-scale base", "Portland · Blue Mountains · Countryside", "Compare the location, transport options and amenities before choosing your stay."],
           ].map(([name = "Places to stay", tagline, area, copy]) => <article key={name} className="rounded-lg border border-border bg-card p-6">
             <Palmtree className="size-6 text-primary" /><p className="mt-4 text-xs font-semibold uppercase text-muted-foreground">{tagline}</p><h3 className="mt-2 text-2xl font-bold">{name}</h3>
             <p className="mt-3 flex items-center gap-2 text-sm text-primary"><MapPin className="size-4 shrink-0" />{area}</p><p className="mt-3 text-muted-foreground">{copy}</p>
