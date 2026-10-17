@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Jamaica Explorer" },
-      { name: "description", content: "Jamaica Explorer coupon pass for Ocho Rios & St Ann." },
+      { name: "description", content: "Jamaica Explorer virtual card, travel ideas and partner savings across Jamaica." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

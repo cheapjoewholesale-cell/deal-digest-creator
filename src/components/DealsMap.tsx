@@ -15,14 +15,17 @@ const icon = (cat: string, active: boolean) =>
 function MapUpdates({ offers, active }: { offers: Offer[]; active: string | null }) {
   const map = useMap();
   useEffect(() => {
-    if (offers.length) map.fitBounds(L.latLngBounds(offers.map((o) => [o.lat, o.lng])), { padding: [40, 40], maxZoom: 14 });
+    map.fitBounds([[17.7, -78.4], [18.6, -76.15]], { padding: [20, 20] });
   }, [map, offers]);
   useEffect(() => {
     const selected = offers.find((o) => o.name === active);
     if (selected) map.panTo([selected.lat, selected.lng]);
   }, [map, offers, active]);
   useEffect(() => {
-    const observer = new ResizeObserver(() => map.invalidateSize());
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize();
+      map.fitBounds([[17.7, -78.4], [18.6, -76.15]], { padding: [20, 20] });
+    });
     observer.observe(map.getContainer());
     return () => observer.disconnect();
   }, [map]);
@@ -39,7 +42,7 @@ function DealMarker({ offer, active, onSelect }: { offer: Offer; active: boolean
 
 export default function DealsMap({ offers, active, onSelect }: { offers: Offer[]; active: string | null; onSelect: (n: string) => void }) {
   return (
-    <MapContainer center={[18.405, -77.11]} zoom={13} scrollWheelZoom={false} className="h-full w-full">
+    <MapContainer center={[18.15, -77.3]} zoom={8} scrollWheelZoom={false} className="h-full w-full">
       <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
       <MapUpdates offers={offers} active={active} />
       {offers.map((o) => <DealMarker key={o.name} offer={o} active={active === o.name} onSelect={onSelect} />)}

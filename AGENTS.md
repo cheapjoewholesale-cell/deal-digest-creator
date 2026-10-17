@@ -11,3 +11,5 @@
 
 - Keep Leaflet in the lazily imported browser-only map module; shared page data must remain SSR-safe.
 - Keep tour and accommodation presentation in TripSections; enquiries remain client-only drafts until a real booking contact is connected.
+- Store virtual cards privately in Cloud; expose card data only through a PIN-verifying, paid-status-checking atomic activation RPC, so clients cannot issue or activate unpaid cards.
+- Hash issuance PINs with SHA-256 over normalized pass number plus colon plus PIN to match activation; never store or return plaintext PINs.

@@ -39,7 +39,7 @@ export function VirtualCard() {
           <label className="grid gap-2 text-sm font-semibold">Pass number<input required maxLength={43} autoComplete="off" value={number} onChange={(e) => setNumber(e.target.value)} placeholder="JE-…" className="rounded-md border border-input bg-background px-3 py-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">Six-digit PIN<input required type="password" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="off" value={pin} onChange={(e) => setPin(e.target.value)} className="rounded-md border border-input bg-background px-3 py-3" /></label>
           <Button disabled={busy} type="submit">{busy ? "Checking your card…" : "Activate / open card"}</Button>
-          <p role="status" aria-live="polite" className="text-sm text-destructive">{error || (card ? `Your card is ${card.status.toLowerCase()}.` : "")}</p>
+          <p role="status" aria-live="polite" className={`text-sm ${error ? "text-destructive" : "text-primary"}`}>{error || (card ? `Your card is ${card.status.toLowerCase()}.` : "")}</p>
         </form>
         <p className="mt-4 text-xs text-muted-foreground">Keep your PIN private. Card sales and automatic delivery are not connected yet; this form opens issued, paid cards only.</p>
       </div>
