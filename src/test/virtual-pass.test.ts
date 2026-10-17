@@ -8,4 +8,7 @@ describe("virtual card activation", () => {
     expect(activationInput.safeParse({ number: "JE-12345678", pin: "12345" }).success).toBe(false);
     expect(activationInput.safeParse({ number: "JE-12345678", pin: "123456" }).success).toBe(true);
   });
+  it("caps late winter activation at the end of 31 March 2027 in Jamaica", () => {
+    expect(passExpiry("2027-03-20T17:00:00.000Z")).toBe("2027-04-01T04:59:59.999Z");
+  });
 });

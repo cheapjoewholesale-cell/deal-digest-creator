@@ -65,6 +65,7 @@ export type Database = {
         Args: { p_hash: string; p_number: string }
         Returns: Json
       }
+      winter_pass_expiry: { Args: { activated: string }; Returns: string }
     }
     Enums: {
       [_ in never]: never
