@@ -8,6 +8,13 @@
       "when": 1792193046332,
       "tag": "0000_virtual_pass_activation",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792215531073,
+      "tag": "0001_cap_winter_pass_expiry",
+      "breakpoints": true
     }
   ]
 }

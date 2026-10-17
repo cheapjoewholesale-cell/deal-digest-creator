@@ -46,6 +46,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-card-gold: var(--card-gold);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -62,29 +63,34 @@
 }
 
 :root {
-  --radius: 1rem;
-  --background: oklch(0.98 0.02 85);
-  --foreground: oklch(0.22 0.03 150);
-  --card: oklch(1 0.01 85);
+  --radius: 0.5rem;
+  --background: oklch(0.99 0.003 155);
+  --foreground: oklch(0.22 0.025 160);
+  --card: oklch(1 0 0);
   --card-foreground: oklch(0.22 0.03 150);
   --popover: oklch(1 0.01 85);
   --popover-foreground: oklch(0.22 0.03 150);
-  --primary: oklch(0.42 0.09 155);
+  --primary: oklch(0.30 0.055 160);
   --primary-foreground: oklch(0.98 0.02 85);
-  --secondary: oklch(0.82 0.16 80);
+  --secondary: oklch(0.83 0.135 88);
   --secondary-foreground: oklch(0.22 0.03 150);
-  --muted: oklch(0.94 0.025 85);
+  --muted: oklch(0.955 0.008 160);
   --muted-foreground: oklch(0.48 0.03 150);
   --accent: oklch(0.72 0.12 195);
   --accent-foreground: oklch(0.2 0.03 220);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.88 0.03 85);
-  --input: oklch(0.88 0.03 85);
+  --border: oklch(0.88 0.012 160);
+  --input: oklch(0.88 0.012 160);
   --ring: oklch(0.42 0.09 155);
   --chart-1: oklch(0.42 0.09 155);--chart-2: oklch(0.82 0.16 80);--chart-3: oklch(0.72 0.12 195);--chart-4: oklch(0.6 0.15 40);--chart-5: oklch(0.5 0.1 120);
   --sidebar: oklch(0.98 0.02 85);--sidebar-foreground: oklch(0.22 0.03 150);--sidebar-primary: oklch(0.42 0.09 155);--sidebar-primary-foreground: oklch(0.98 0.02 85);--sidebar-accent: oklch(0.94 0.025 85);--sidebar-accent-foreground: oklch(0.22 0.03 150);--sidebar-border: oklch(0.88 0.03 85);--sidebar-ring: oklch(0.42 0.09 155);
-  --gradient-hero: linear-gradient(180deg, oklch(0.18 0.04 155 / 0.2), oklch(0.18 0.04 155 / 0.85));
+  --gradient-hero: linear-gradient(90deg, oklch(0.16 0.035 160 / 0.85) 0%, oklch(0.16 0.035 160 / 0.57) 34%, oklch(0.16 0.035 160 / 0.05) 65%), linear-gradient(180deg, oklch(0.16 0.025 160 / 0.3), transparent 30%, oklch(0.16 0.035 160 / 0.3));
+  --card-gold: oklch(0.83 0.10 87);
+  --card-deep: oklch(0.20 0.025 160);
+  --card-mid: oklch(0.36 0.07 160);
+  --card-metal: oklch(0.65 0.08 85);
+  --card-shine: oklch(0.94 0.06 87);
   --shadow-ticket: 0 20px 50px -20px oklch(0.3 0.08 155 / 0.45);
 }
 
@@ -112,6 +118,45 @@
 
 @utility glass { background: color-mix(in oklab, var(--color-background) 14%, transparent); backdrop-filter: blur(14px); border: 1px solid color-mix(in oklab, var(--color-primary-foreground) 25%, transparent); }
 @utility text-gradient { background: linear-gradient(90deg, var(--color-secondary), var(--color-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.luxury-hero { min-height: 700px; height: min(820px, 88svh); }
+.hero-photo { object-position: center 48%; }
+.hero-content { padding-top: 105px; padding-bottom: 60px; }
+.hero-title { font-size: 76px; line-height: 1.04; }
+.explorer-card { position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 1.586; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; color: var(--card-gold); border: 1px solid var(--card-metal); background: linear-gradient(125deg, var(--card-deep), var(--card-mid) 50%, var(--card-deep)); box-shadow: var(--shadow-ticket); }
+.explorer-card::after { content: ""; position: absolute; inset: 7px; border: 1px solid color-mix(in oklab, var(--card-gold) 45%, transparent); border-radius: 4px; pointer-events: none; }
+.card-guilloche { position: absolute; inset: 0; opacity: .18; background: repeating-radial-gradient(ellipse at 70% 30%, transparent 0px 5px, var(--card-gold) 6px, transparent 7px 10px); }
+.card-eyebrow { font: 800 23px var(--font-display); }
+.card-edition { margin-top: 4px; font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+.card-chip { width: 43px; height: 33px; border: 1px solid var(--card-metal); border-radius: 5px; display: grid; grid-template-columns: repeat(3, 1fr); background: linear-gradient(135deg, var(--card-metal), var(--card-shine), var(--card-metal)); overflow: hidden; }
+.card-chip span { border: 1px solid var(--card-metal); border-radius: 4px; }
+.card-seal { width: 74px; height: 74px; display: flex; align-items: center; justify-content: center; flex-direction: column; border: 3px double var(--card-gold); border-radius: 50%; outline: 1px solid var(--card-metal); outline-offset: 4px; }
+.card-seal svg { width: 36px; height: 36px; }
+.card-seal span { font-size: 7px; font-weight: 800; letter-spacing: .13em; }
+.card-season { font: 600 15px var(--font-display); line-height: 1.5; }
+.card-number { font: 500 19px monospace; letter-spacing: .14em; }
+.card-label { font-size: 7px; font-weight: 700; letter-spacing: .08em; }
+.card-holder { font-size: 11px; font-weight: 700; text-transform: uppercase; overflow-wrap: anywhere; }
+.card-date { font-size: 10px; font-weight: 700; white-space: nowrap; }
+.card-disclaimer { margin-top: 8px; font-size: 6px; letter-spacing: .10em; }
+.explorer-card-compact { padding: 21px; }
+.explorer-card-compact .card-eyebrow { font-size: 20px; }
+.explorer-card-compact .card-seal { width: 58px; height: 58px; }
+.explorer-card-compact .card-seal svg { width: 27px; height: 27px; }
+#map .rounded-3xl, #calc .rounded-3xl, #faq .rounded-2xl { border-radius: 8px; }
+#map .rounded-2xl { border-radius: 8px; }
+@media (max-width: 767px) {
+  .luxury-hero { min-height: 700px; height: auto; }
+  .hero-photo { object-position: 63% center; }
+  .hero-content { padding-top: 220px; padding-bottom: 38px; }
+  .hero-title { font-size: 48px; }
+  .luxury-hero .bg-hero { background-image: linear-gradient(180deg, color-mix(in oklab, var(--card-deep) 30%, transparent) 0%, transparent 25%, color-mix(in oklab, var(--card-deep) 85%, transparent) 53%, var(--card-deep) 100%); }
+  .explorer-card { padding: 20px; }
+  .card-eyebrow { font-size: 20px; }
+  .card-seal { width: 58px; height: 58px; }
+  .card-seal svg { width: 27px; height: 27px; }
+  .card-number { font-size: 16px; }
+}
 
 .map-pin { width: 34px; height: 34px; border-radius: 9999px; display: grid; place-items: center; font: 800 13px var(--font-sans); background: var(--color-primary); color: var(--color-primary-foreground); border: 3px solid var(--color-secondary); box-shadow: var(--shadow-ticket); transition: transform .2s; }
 .map-pin-active { transform: scale(1.35); background: var(--color-secondary); color: var(--color-secondary-foreground); border-color: var(--color-primary); }
