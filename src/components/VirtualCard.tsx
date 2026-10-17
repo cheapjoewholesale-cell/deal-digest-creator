@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { CreditCard, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { PassArtwork } from "@/components/PassArtwork";
 import { Button } from "@/components/ui/button";
 import { activatePass } from "@/lib/virtual-pass.functions";
 import { activationInput, type VirtualPassData } from "@/lib/virtual-pass";
@@ -17,16 +18,13 @@ export function VirtualCard() {
       <div>
         <p className="text-sm font-bold uppercase text-primary">One island. One virtual card.</p>
         <h2 className="mt-2 text-4xl font-extrabold">Your Jamaica Explorer Pass</h2>
-        <div className="mt-8 aspect-[1.586] max-w-md rounded-lg bg-primary p-6 text-primary-foreground shadow-ticket flex flex-col justify-between">
-          <div className="flex items-start justify-between gap-3"><span className="font-display text-2xl font-bold">Jamaica Explorer</span><CreditCard className="size-8 shrink-0 text-secondary" /></div>
-          <div><p className="text-xs uppercase text-secondary">{card ? card.status : "Card preview · Not valid"}</p><p className="mt-2 font-mono text-lg">{card?.pass_number ?? "JE-••••-••••"}</p><p className="mt-1 font-semibold">{card?.holder_name ?? "Your name"}</p></div>
-          <div className="flex flex-wrap items-end justify-between gap-2 text-xs"><span>Jamaica · Virtual membership</span><span>{card ? `Valid until ${new Date(card.expires_at).toLocaleDateString("en-GB", { timeZone: "America/Jamaica" })}` : "90 days from activation"}</span></div>
-        </div>
+        <div className="mt-8 max-w-md"><PassArtwork card={card} /></div>
+        <p className="mt-5 text-sm font-bold text-primary">Winter 2026/27 · Season ends 31 March 2027</p>
         <p className="mt-4 max-w-md text-sm text-muted-foreground">Show your active card on your phone at participating businesses. Each offer has its own terms; admission and purchases are paid separately.</p>
       </div>
       <div className="self-center">
         <ShieldCheck className="size-8 text-primary" /><h3 className="mt-4 text-2xl font-bold">Activate or open your card</h3>
-        <p className="mt-3 text-muted-foreground">Enter the pass number and private PIN supplied with your paid card. First activation starts your 90 days; opening it again does not restart them.</p>
+        <p className="mt-3 text-muted-foreground">Enter the pass number and private PIN supplied with your paid card. Enjoy up to 90 days from activation, ending no later than 31 March 2027, Jamaica time. Opening your card again does not extend it.</p>
         <form className="mt-6 grid gap-4" onSubmit={async (event) => {
           event.preventDefault(); setError("");
           const input = activationInput.safeParse({ number, pin });
