@@ -1,4 +1,7 @@
 # Website updates
+- [ ] Refresh the hero with a group enjoying Jamaica and Jamaican luxury styling.
+- [ ] Redesign the virtual membership card and clarify/enforce the March 2027 winter expiry.
+- [ ] Verify the updated page and suggest further edits.
 - [x] Replace coupon ebook with virtual card and activation flow.
 - [x] Make wording and map Jamaica-wide without presenting sample deals as verified.
 - [x] Verify activation rules and page interactions with a temporary issued card, removed after testing.
