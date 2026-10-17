@@ -22,7 +22,10 @@ function MapUpdates({ offers, active }: { offers: Offer[]; active: string | null
     if (selected) map.panTo([selected.lat, selected.lng]);
   }, [map, offers, active]);
   useEffect(() => {
-    const observer = new ResizeObserver(() => map.invalidateSize());
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize();
+      map.fitBounds([[17.7, -78.4], [18.6, -76.15]], { padding: [20, 20] });
+    });
     observer.observe(map.getContainer());
     return () => observer.disconnect();
   }, [map]);
