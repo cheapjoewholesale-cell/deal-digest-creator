@@ -199,8 +199,9 @@ function Index() {
               <li key={x} className="flex gap-3"><span className="text-secondary">✓</span>{x}</li>
             ))}
           </ul>
+          <p className="mx-auto mt-6 max-w-sm text-sm">Once your membership is confirmed, you'll be connected to our WhatsApp concierge and receive your coupon &amp; offer book — digital, with a physical edition planned.</p>
           <Button disabled variant="secondary" className="mt-8 h-auto whitespace-normal rounded-full px-8 py-4 text-lg font-bold">Ordering coming soon</Button>
-          <p className="mt-3 text-sm">Checkout and our WhatsApp contact are not yet connected.</p>
+          <p className="mt-3 text-sm">Checkout and our WhatsApp concierge are not yet connected.</p>
           <Button asChild variant="link" className="mt-4 text-primary-foreground"><a href="#card">Already have a card? Activate it</a></Button>
         </div>
       </section>
