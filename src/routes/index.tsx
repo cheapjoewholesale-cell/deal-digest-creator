@@ -14,9 +14,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Jamaica Explorer Pass — Winter 2026/27 Island Privileges" },
-      { name: "description", content: "Discover Jamaica with the J$3,995 Winter Explorer virtual pass. Dining, island adventures, tours and stays. Up to 90 days of savings, ending 31 March 2027." },
+      { name: "description", content: "Discover Jamaica with the Winter Explorer virtual membership. Dining, island adventures, tours and stays — valid until 31 March 2027, with a coupon book and WhatsApp concierge." },
       { property: "og:title", content: "Jamaica Explorer Pass — Winter 2026/27" },
-      { property: "og:description", content: "Your Jamaican winter, beautifully explored. Discover island experiences and a virtual Winter Pass ending 31 March 2027." },
+      { property: "og:description", content: "Your Jamaican winter, beautifully explored. Discover the island with a virtual membership valid until 31 March 2027." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -29,10 +29,11 @@ const fmt = (n: number) => "J$" + n.toLocaleString("en-US");
 const emoji: Record<Category, string> = { Dining: "🍽", Attraction: "🌿", Water: "🌊", Tour: "🚐" };
 
 const faqs = [
-  ["Is admission included?", "No — the pass gives you discounts. You pay each vendor directly at the discounted price."],
-  ["How long is the Winter Pass valid?", "Your Winter 2026/27 pass lasts up to 90 days from activation, but always ends by 31 March 2027, Jamaica time. A late activation gives you the remaining days of the winter season, not a new 90-day period beyond March."],
+  ["Is admission included?", "No — the pass gives you member offers. You pay each vendor directly at the member price."],
+  ["How long is the Winter Pass valid?", "Your Winter 2026/27 pass is valid until 31 March 2027, Jamaica time. The earlier you activate, the more of the winter season you enjoy."],
   ["Do I need to print anything?", "No. Your pass is a virtual card. Activate it online and show the active card on your phone."],
-  ["Where does the donation go?", "20% of pass revenue received goes to Jamaican education programmes."],
+  ["What comes with my membership?", "Your virtual card links to a coupon and offer book — digital, with a physical edition planned. Once your membership is confirmed, you'll be connected to our WhatsApp concierge and receive your book."],
+  ["Where does the money go?", "Part proceeds from every pass support education in Jamaica."],
   ["Can someone help me book?", "Explore custom tour and stay ideas below. Booking enquiries can be prepared now; our booking contact is not connected yet."],
 ];
 
@@ -68,20 +69,20 @@ function Index() {
         <div className="hero-content relative z-10 mx-auto max-w-6xl px-6 text-primary-foreground">
           <div className="animate-rise">
             <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em]"><span className="h-px w-8 bg-secondary" /> Winter 2026/27 · One love. One island.</p>
-            <h1 className="hero-title font-display font-extrabold">Jamaica<br /><span className="italic text-secondary">Explorer</span> Pass</h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed">Good company. Unforgettable places. One virtual card for dining, adventures and island escapes — from Kingston to Negril.</p>
+            <h1 className="hero-title font-display font-extrabold">Discover<br /><span className="italic text-secondary">Jamaica</span></h1>
+            <p className="mt-6 max-w-md text-base leading-relaxed">Good company. Unforgettable places. One virtual membership for dining, adventures and island escapes — from Kingston to Negril.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild variant="secondary" className="h-12 px-6 font-bold"><a href="#buy">Discover the {fmt(PRICE)} pass <ArrowUpRight /></a></Button>
+              <Button asChild variant="secondary" className="h-12 px-6 font-bold"><a href="#buy">Join for {fmt(PRICE)} <ArrowUpRight /></a></Button>
               <Button asChild variant="ghost" className="h-12 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"><a href="#map">Explore Jamaica <ArrowDown /></a></Button>
             </div>
           </div>
-          <p className="mt-6 text-xs font-semibold text-secondary">Up to 90 days of discovery · Season ends 31 March 2027</p>
+          <p className="mt-6 text-xs font-semibold text-secondary">A winter of discovery · Valid until 31 March 2027</p>
         </div>
       </section>
 
       <div className="border-b border-border bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5 text-xs font-semibold uppercase tracking-[0.12em]">
-          <span className="flex items-center gap-2"><Palmtree className="size-5 text-secondary" /> Kingston to Negril & beyond</span><span>Winter ends · 31 March 2027</span><span>20% supports Jamaican education</span>
+          <span className="flex items-center gap-2"><Palmtree className="size-5 text-secondary" /> Kingston to Negril & beyond</span><span>Winter ends · 31 March 2027</span><span>Part proceeds support education in Jamaica</span>
         </div>
       </div>
 
@@ -154,9 +155,9 @@ function Index() {
 
       {/* HOW */}
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <h2 className="text-4xl font-extrabold md:text-5xl">Four steps to island savings</h2>
+        <h2 className="text-4xl font-extrabold md:text-5xl">Four steps to discovering Jamaica</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-4">
-          {[["Buy", "Receive your virtual card once card sales are available."], ["Activate", "Enjoy up to 90 days, ending no later than 31 March 2027."], ["Show & save", "Show your active card and use eligible partner offers."], ["Get help", "Plan tours and stays; booking support is coming soon."]].map(([t, d], i) => (
+          {[["Join", "Receive your virtual card once card sales are available."], ["Activate", "Your membership runs until 31 March 2027."], ["Explore", "Show your active card and use eligible partner offers across the island."], ["Get help", "Plan tours and stays; booking support is coming soon."]].map(([t, d], i) => (
             <div key={t} className="group rounded-3xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:shadow-ticket">
               <div className="font-display text-5xl font-extrabold text-secondary transition group-hover:text-primary">0{i + 1}</div>
               <h3 className="mt-3 text-xl font-bold">{t}</h3>
@@ -165,7 +166,7 @@ function Index() {
           ))}
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {[["🎓", "20% to education", "Every pass helps fund Jamaican classrooms."], ["📱", "No app needed", "Your virtual card opens in your phone’s browser."], ["🏡", "Free for hosts", "Hotels & Airbnbs can share the pass with guests."]].map(([e, t, d]) => (
+          {[["🎓", "Giving back", "Part proceeds from every pass support education in Jamaica."], ["📱", "No app needed", "Your virtual card opens in your phone’s browser."], ["🏡", "Free for hosts", "Hotels & Airbnbs can share the pass with guests."]].map(([e, t, d]) => (
             <div key={t} className="rounded-3xl bg-muted p-6"><div className="text-3xl">{e}</div><h3 className="mt-3 text-xl font-bold">{t}</h3><p className="text-muted-foreground">{d}</p></div>
           ))}
         </div>
@@ -194,12 +195,13 @@ function Index() {
           <h2 className="mt-3 text-7xl font-extrabold">{fmt(PRICE)}</h2>
           <div className="mx-auto mt-8 max-w-sm text-left"><PassArtwork compact /></div>
           <ul className="mx-auto mt-6 grid max-w-sm gap-2 text-left">
-            {["Virtual card for participating partner offers", "Up to 90 days · ends 31 March 2027", "Jamaica-wide travel inspiration", "20% supports Jamaican education"].map((x) => (
+            {["Virtual card for participating partner offers", "Valid until 31 March 2027", "Coupon & offer book with WhatsApp concierge", "Part proceeds support education in Jamaica"].map((x) => (
               <li key={x} className="flex gap-3"><span className="text-secondary">✓</span>{x}</li>
             ))}
           </ul>
+          <p className="mx-auto mt-6 max-w-sm text-sm">Once your membership is confirmed, you'll be connected to our WhatsApp concierge and receive your coupon &amp; offer book — digital, with a physical edition planned.</p>
           <Button disabled variant="secondary" className="mt-8 h-auto whitespace-normal rounded-full px-8 py-4 text-lg font-bold">Ordering coming soon</Button>
-          <p className="mt-3 text-sm">Checkout and our WhatsApp contact are not yet connected.</p>
+          <p className="mt-3 text-sm">Checkout and our WhatsApp concierge are not yet connected.</p>
           <Button asChild variant="link" className="mt-4 text-primary-foreground"><a href="#card">Already have a card? Activate it</a></Button>
         </div>
       </section>

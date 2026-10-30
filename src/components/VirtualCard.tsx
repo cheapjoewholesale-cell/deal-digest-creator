@@ -20,11 +20,11 @@ export function VirtualCard() {
         <h2 className="mt-2 text-4xl font-extrabold">Your Jamaica Explorer Pass</h2>
         <div className="mt-8 max-w-md"><PassArtwork card={card} /></div>
         <p className="mt-5 text-sm font-bold text-primary">Winter 2026/27 · Season ends 31 March 2027</p>
-        <p className="mt-4 max-w-md text-sm text-muted-foreground">Show your active card on your phone at participating businesses. Each offer has its own terms; admission and purchases are paid separately.</p>
+        <p className="mt-4 max-w-md text-sm text-muted-foreground">Show your active card on your phone at participating businesses. Your card links to your coupon &amp; offer book, and confirmed members are connected to our WhatsApp concierge. Each offer has its own terms; admission and purchases are paid separately.</p>
       </div>
       <div className="self-center">
         <ShieldCheck className="size-8 text-primary" /><h3 className="mt-4 text-2xl font-bold">Activate or open your card</h3>
-        <p className="mt-3 text-muted-foreground">Enter the pass number and private PIN supplied with your paid card. Enjoy up to 90 days from activation, ending no later than 31 March 2027, Jamaica time. Opening your card again does not extend it.</p>
+        <p className="mt-3 text-muted-foreground">Enter the pass number and private PIN supplied with your paid card. Your membership is valid until 31 March 2027, Jamaica time. Opening your card again does not extend it.</p>
         <form className="mt-6 grid gap-4" onSubmit={async (event) => {
           event.preventDefault(); setError("");
           const input = activationInput.safeParse({ number, pin });
