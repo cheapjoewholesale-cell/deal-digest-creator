@@ -24,7 +24,7 @@ export function VirtualCard() {
       </div>
       <div className="self-center">
         <ShieldCheck className="size-8 text-primary" /><h3 className="mt-4 text-2xl font-bold">Activate or open your card</h3>
-        <p className="mt-3 text-muted-foreground">Enter the pass number and private PIN supplied with your paid card. Enjoy up to 90 days from activation, ending no later than 31 March 2027, Jamaica time. Opening your card again does not extend it.</p>
+        <p className="mt-3 text-muted-foreground">Enter the pass number and private PIN supplied with your paid card. Your membership is valid until 31 March 2027, Jamaica time. Opening your card again does not extend it.</p>
         <form className="mt-6 grid gap-4" onSubmit={async (event) => {
           event.preventDefault(); setError("");
           const input = activationInput.safeParse({ number, pin });
