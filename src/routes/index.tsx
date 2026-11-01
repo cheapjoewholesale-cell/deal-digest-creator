@@ -32,7 +32,8 @@ const faqs = [
   ["Is admission included?", "No — the pass gives you member offers. You pay each vendor directly at the member price."],
   ["How long is the Winter Pass valid?", "Your Winter 2026/27 pass is valid until 31 March 2027, Jamaica time. The earlier you activate, the more of the winter season you enjoy."],
   ["Do I need to print anything?", "No. Your pass is a virtual card. Activate it online and show the active card on your phone."],
-  ["What comes with my membership?", "Your virtual card links to a coupon and offer book — digital, with a physical edition planned. Once your membership is confirmed, you'll be connected to our WhatsApp concierge and receive your book."],
+  ["What comes with my membership?", "Your virtual card links to a coupon and offer book — digital, with a physical edition planned. Once your membership is confirmed, you'll be connected to our WhatsApp concierge, receive your book, and join our WhatsApp community of verified travelers and members."],
+  ["Do I get help planning my trip?", "Yes — every membership includes AI and human assistance with trip planning. Our concierge helps you book tours, make reservations and plan your stay, so you're never on your own in Jamaica."],
   ["Where does the money go?", "Part proceeds from every pass support education in Jamaica."],
   ["Can someone help me book?", "Explore custom tour and stay ideas below. Booking enquiries can be prepared now; our booking contact is not connected yet."],
 ];
@@ -70,7 +71,7 @@ function Index() {
           <div className="animate-rise">
             <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em]"><span className="h-px w-8 bg-secondary" /> Winter 2026/27 · One love. One island.</p>
             <h1 className="hero-title font-display font-extrabold">Discover<br /><span className="italic text-secondary">Jamaica</span></h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed">Good company. Unforgettable places. One virtual membership for dining, adventures and island escapes — from Kingston to Negril.</p>
+            <p className="mt-6 max-w-md text-base leading-relaxed">Good company. Unforgettable places. One virtual membership for dining, adventures and island escapes — with concierge trip planning and a community of verified travelers, from Kingston to Negril.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="secondary" className="h-12 px-6 font-bold"><a href="#buy">Join for {fmt(PRICE)} <ArrowUpRight /></a></Button>
               <Button asChild variant="ghost" className="h-12 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"><a href="#map">Explore Jamaica <ArrowDown /></a></Button>
@@ -157,7 +158,7 @@ function Index() {
       <section className="mx-auto max-w-6xl px-6 py-20">
         <h2 className="text-4xl font-extrabold md:text-5xl">Four steps to discovering Jamaica</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-4">
-          {[["Join", "Receive your virtual card once card sales are available."], ["Activate", "Your membership runs until 31 March 2027."], ["Explore", "Show your active card and use eligible partner offers across the island."], ["Get help", "Plan tours and stays; booking support is coming soon."]].map(([t, d], i) => (
+          {[["Join", "Receive your virtual card once card sales are available."], ["Activate", "Activate your membership to redeem offers — it runs until 31 March 2027."], ["Explore", "Show your active card and use eligible partner offers across the island."], ["Get help", "AI and human concierge assistance helps you book tours, reservations and more during your stay."]].map(([t, d], i) => (
             <div key={t} className="group rounded-3xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:shadow-ticket">
               <div className="font-display text-5xl font-extrabold text-secondary transition group-hover:text-primary">0{i + 1}</div>
               <h3 className="mt-3 text-xl font-bold">{t}</h3>
@@ -166,7 +167,7 @@ function Index() {
           ))}
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {[["🎓", "Giving back", "Part proceeds from every pass support education in Jamaica."], ["📱", "No app needed", "Your virtual card opens in your phone’s browser."], ["🏡", "Free for hosts", "Hotels & Airbnbs can share the pass with guests."]].map(([e, t, d]) => (
+          {[["🎓", "Giving back", "Part proceeds from every pass support education in Jamaica."], ["🤝", "Concierge & community", "AI and human trip-planning assistance with every membership, plus a WhatsApp community of verified travelers and members."], ["🏡", "Free for hosts", "Hotels & Airbnbs can share the pass with guests."]].map(([e, t, d]) => (
             <div key={t} className="rounded-3xl bg-muted p-6"><div className="text-3xl">{e}</div><h3 className="mt-3 text-xl font-bold">{t}</h3><p className="text-muted-foreground">{d}</p></div>
           ))}
         </div>
@@ -195,11 +196,11 @@ function Index() {
           <h2 className="mt-3 text-7xl font-extrabold">{fmt(PRICE)}</h2>
           <div className="mx-auto mt-8 max-w-sm text-left"><PassArtwork compact /></div>
           <ul className="mx-auto mt-6 grid max-w-sm gap-2 text-left">
-            {["Virtual card for participating partner offers", "Valid until 31 March 2027", "Coupon & offer book with WhatsApp concierge", "Part proceeds support education in Jamaica"].map((x) => (
+            {["Virtual card for participating partner offers", "Valid until 31 March 2027", "Coupon & offer book with WhatsApp concierge", "AI & human help booking tours and reservations", "WhatsApp community of verified travelers", "Part proceeds support education in Jamaica"].map((x) => (
               <li key={x} className="flex gap-3"><span className="text-secondary">✓</span>{x}</li>
             ))}
           </ul>
-          <p className="mx-auto mt-6 max-w-sm text-sm">Once your membership is confirmed, you'll be connected to our WhatsApp concierge and receive your coupon &amp; offer book — digital, with a physical edition planned.</p>
+          <p className="mx-auto mt-6 max-w-sm text-sm">Once your membership is confirmed, you'll be connected to our WhatsApp concierge, receive your coupon &amp; offer book — digital, with a physical edition planned — and join our WhatsApp community of verified travelers and members.</p>
           <Button disabled variant="secondary" className="mt-8 h-auto whitespace-normal rounded-full px-8 py-4 text-lg font-bold">Ordering coming soon</Button>
           <p className="mt-3 text-sm">Checkout and our WhatsApp concierge are not yet connected.</p>
           <Button asChild variant="link" className="mt-4 text-primary-foreground"><a href="#card">Already have a card? Activate it</a></Button>
