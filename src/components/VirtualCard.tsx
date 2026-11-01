@@ -17,10 +17,10 @@ export function VirtualCard() {
     <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-2">
       <div>
         <p className="text-sm font-bold uppercase text-primary">One island. One virtual card.</p>
-        <h2 className="mt-2 text-4xl font-extrabold">Your Jamaica Explorer Pass</h2>
+        <h2 className="mt-2 text-4xl font-extrabold">Activate your membership to redeem offers</h2>
         <div className="mt-8 max-w-md"><PassArtwork card={card} /></div>
         <p className="mt-5 text-sm font-bold text-primary">Winter 2026/27 · Season ends 31 March 2027</p>
-        <p className="mt-4 max-w-md text-sm text-muted-foreground">Show your active card on your phone at participating businesses. Your card links to your coupon &amp; offer book, and confirmed members are connected to our WhatsApp concierge. Each offer has its own terms; admission and purchases are paid separately.</p>
+        <p className="mt-4 max-w-md text-sm text-muted-foreground">Activate your membership to redeem offers — show your active card on your phone at participating businesses. Your card links to your coupon &amp; offer book, and confirmed members get AI and human concierge assistance with tours, reservations and trip planning, plus access to our WhatsApp community of verified travelers. Each offer has its own terms; admission and purchases are paid separately.</p>
       </div>
       <div className="self-center">
         <ShieldCheck className="size-8 text-primary" /><h3 className="mt-4 text-2xl font-bold">Activate or open your card</h3>
