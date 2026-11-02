@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import tourImage from "@/assets/custom-tours.jpg";
 import stayImage from "@/assets/places-to-stay.jpg";
 
-export function TripSections() {
+export function TripSections({ only }: { only?: "tours" | "stays" }) {
   const [request, setRequest] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [details, setDetails] = useState({ dates: "", guests: "", preferences: "" });
@@ -13,7 +13,7 @@ export function TripSections() {
   const openRequest = (kind: string) => { setRequest(kind); setCopied(false); };
 
   return <>
-    <section id="tours" className="bg-background py-20">
+    {only !== "stays" && <section id="tours" className="bg-background py-20">
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-sm font-bold uppercase text-primary">Beyond the virtual card</p>
         <h2 className="mt-2 text-4xl font-extrabold md:text-5xl">Custom tours. Your kind of Jamaica.</h2>
@@ -34,8 +34,8 @@ export function TripSections() {
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Custom tours are separate from the pass. Prices, transport and availability must be confirmed before booking.</p>
       </div>
-    </section>
-    <section id="stays" className="bg-muted py-20">
+    </section>}
+    {only !== "tours" && <section id="stays" className="bg-muted py-20">
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-sm font-bold uppercase text-primary">Make yourself at home</p>
         <h2 className="mt-2 text-4xl font-extrabold md:text-5xl">Places to stay</h2>
@@ -57,7 +57,7 @@ export function TripSections() {
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Property listings are coming soon. No accommodation rates, availability or pass discounts are confirmed.</p>
       </div>
-    </section>
+    </section>}
     <Dialog open={request !== null} onOpenChange={(open) => { if (!open) setRequest(null); }}>
       <DialogContent className="max-h-[90svh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg">
         <DialogHeader><DialogTitle>{request}</DialogTitle><DialogDescription>Prepare your enquiry. Nothing is sent or booked; our contact details are not yet connected.</DialogDescription></DialogHeader>
