@@ -1,4 +1,7 @@
 # Website updates
+- [x] Add dedicated discovery, offers, membership, activation, tours, stays, concierge, about, FAQ, contact and policy pages.
+- [x] Connect every page with desktop/mobile navigation and preserve existing map and enquiry interactions.
+- [x] Verify new pages, navigation, map filtering and enquiry drafts.
 - [x] Refresh the hero with a group enjoying Jamaica and Jamaican luxury styling.
 - [x] Redesign the virtual membership card and clarify/enforce the March 2027 winter expiry.
 - [x] Verify the updated page and suggest further edits.
