@@ -15,3 +15,5 @@
 - Hash issuance PINs with SHA-256 over normalized pass number plus colon plus PIN to match activation; never store or return plaintext PINs.
 - Keep reusable membership artwork in PassArtwork so previews and activated cards share one design without implying a payment-network affiliation.
 - Enforce the winter season cutoff in the atomic activation RPC as well as the shared expiry helper; late activation must never extend the season.
+- Keep shared site navigation and footer in the root layout, and named content in dedicated leaf routes so each page has its own shareable URL and metadata.
+- Keep offer-map and calculator interactions in OfferExplorer, shared membership presentation in MembershipOffer, and page metadata in pageHead to prevent diverging page copies.
