@@ -48,7 +48,7 @@ export function OfferExplorer() {
           </div>
           <div ref={listRef} className="relative grid max-h-[560px] gap-3 overflow-y-auto pr-1">
             {shown.map((o) => (
-              <Button key={o.name} data-offer={o.name} aria-pressed={active === o.name} variant="ghost" onClick={() => selectDeal(o.name)} className={`block h-auto whitespace-normal rounded-2xl border p-4 text-left transition ${active === o.name ? "border-primary bg-primary text-primary-foreground hover:bg-primary" : "border-border bg-card hover:border-primary"}`}>
+              <Button key={o.name} data-offer={o.name} aria-pressed={active === o.name} variant="ghost" onClick={() => selectDeal(o.name)} className={`block h-auto whitespace-normal rounded-2xl border p-4 text-left transition ${active === o.name ? "border-primary bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground" : "border-border bg-card hover:border-primary"}`}>
                 <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider opacity-80"><span>{emoji[o.cat]} {o.cat}</span><span>save ~{fmt(o.save)}</span></div>
                 <div className="mt-1 font-display text-xl font-bold">{o.name}</div>
                 <div className="text-sm">{o.deal}</div>
