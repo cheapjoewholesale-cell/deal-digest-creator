@@ -17,3 +17,4 @@
 - Enforce the winter season cutoff in the atomic activation RPC as well as the shared expiry helper; late activation must never extend the season.
 - Keep shared site navigation and footer in the root layout, and named content in dedicated leaf routes so each page has its own shareable URL and metadata.
 - Keep offer-map and calculator interactions in OfferExplorer, shared membership presentation in MembershipOffer, and page metadata in pageHead to prevent diverging page copies.
+- Keep regional offer filtering and map bounds in the SSR-safe offers module; the map and itinerary use this shared data so region choices cannot diverge.
