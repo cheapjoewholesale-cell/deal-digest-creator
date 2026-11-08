@@ -56,7 +56,7 @@ export function OfferExplorer() {
               </Suspense>
             </ClientOnly>
           </div>
-          <div ref={listRef} className="relative grid max-h-[560px] gap-3 overflow-y-auto pr-1">
+          <div ref={listRef} className="relative grid max-h-[560px] content-start gap-3 overflow-y-auto pr-1">
             {shown.length === 0 && <div className="py-10 text-center"><MapPin className="mx-auto size-7 text-primary" /><h3 className="mt-4 text-xl font-bold">More discoveries to come</h3><p className="mt-2 text-sm text-muted-foreground">No sample offers in this category for {region} yet.</p><Button variant="outline" className="mt-4" onClick={() => { setCat("All"); setActive(null); }}>Show all categories</Button></div>}
             {shown.map((o) => (
               <Button key={o.name} data-offer={o.name} aria-pressed={active === o.name} variant="ghost" onClick={() => selectDeal(o.name)} className={`block h-auto whitespace-normal rounded-2xl border p-4 text-left transition ${active === o.name ? "border-primary bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground" : "border-border bg-card hover:border-primary"}`}>

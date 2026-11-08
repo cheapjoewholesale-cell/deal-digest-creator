@@ -1,6 +1,6 @@
 # Website updates
-- [ ] Expand illustrative offers across six Jamaica regions with combined region/category filters.
-- [ ] Verify regional map framing, selection, savings and desktop/mobile layouts.
+- [x] Expand illustrative offers across six Jamaica regions with combined region/category filters.
+- [x] Verify regional map framing, selection, savings and desktop/mobile layouts.
 - [x] Add dedicated discovery, offers, membership, activation, tours, stays, concierge, about, FAQ, contact and policy pages.
 - [x] Connect every page with desktop/mobile navigation and preserve existing map and enquiry interactions.
 - [x] Verify new pages, navigation, map filtering and enquiry drafts.
