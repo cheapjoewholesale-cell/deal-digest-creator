@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      booking_enquiries: {
+        Row: {
+          arrival: string | null
+          consent: boolean
+          created_at: string
+          departure: string | null
+          email: string
+          guests: number
+          id: string
+          interest: string
+          ip_hash: string
+          kind: string
+          message: string
+          name: string
+          phone: string
+          region: string
+          status: string
+        }
+        Insert: {
+          arrival?: string | null
+          consent: boolean
+          created_at?: string
+          departure?: string | null
+          email: string
+          guests?: number
+          id?: string
+          interest?: string
+          ip_hash: string
+          kind: string
+          message: string
+          name: string
+          phone?: string
+          region?: string
+          status?: string
+        }
+        Update: {
+          arrival?: string | null
+          consent?: boolean
+          created_at?: string
+          departure?: string | null
+          email?: string
+          guests?: number
+          id?: string
+          interest?: string
+          ip_hash?: string
+          kind?: string
+          message?: string
+          name?: string
+          phone?: string
+          region?: string
+          status?: string
+        }
+        Relationships: []
+      }
       virtual_passes: {
         Row: {
           activated_at: string | null
@@ -63,6 +117,10 @@ export type Database = {
     Functions: {
       activate_virtual_pass: {
         Args: { p_hash: string; p_number: string }
+        Returns: Json
+      }
+      submit_booking_enquiry: {
+        Args: { p_data: Json; p_ip_hash: string }
         Returns: Json
       }
       winter_pass_expiry: { Args: { activated: string }; Returns: string }

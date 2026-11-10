@@ -1,17 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Copy, Check } from "lucide-react";
+import { CalendarCheck, Compass, MessageCircle } from "lucide-react";
 import { PageIntro } from "@/components/PageIntro";
-import { Button } from "@/components/ui/button";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import { pageHead } from "@/lib/page-head";
-export const Route = createFileRoute("/contact")({ head: () => pageHead("Contact & enquiries", "Prepare a Jamaica Explorer membership, concierge or partnership enquiry. Contact details will be available when connected."), component: Contact });
+export const Route = createFileRoute("/contact")({ head: () => pageHead("Booking enquiries & concierge", "Send Jamaica Explorer a booking enquiry for tours, stays, dining reservations or personalized concierge trip planning across Jamaica."), component: Contact });
 function Contact() {
-  const [subject, setSubject] = useState("Membership question");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState("");
-  return <main><PageIntro eyebrow="Let’s talk Jamaica" title="Contact & enquiries"><p>Membership questions, travel plans or interested in becoming a partner? Prepare your enquiry here.</p></PageIntro><section className="mx-auto grid max-w-6xl gap-12 px-6 py-12 md:grid-cols-2"><div><h2 className="text-3xl font-bold">We’re getting connected</h2><p className="mt-4 text-muted-foreground">Our public email, WhatsApp number and community invitation are not connected yet. Messages on this page are not sent; you can save a copy for later.</p><p className="mt-4 text-sm text-muted-foreground">For an issued card, keep your pass number and PIN private. Never include your PIN or payment details in an enquiry.</p></div><form className="grid gap-5" onSubmit={async event => { event.preventDefault(); try { await navigator.clipboard.writeText(`Jamaica Explorer — ${subject}\n${message}`); setStatus("Enquiry copied, not sent."); } catch { setStatus("Could not copy. Select your message and copy it manually."); } }}>
-    <label className="grid gap-2 text-sm font-semibold">Enquiry about<select value={subject} onChange={event => { setSubject(event.target.value); setStatus(""); }} className="rounded-md border border-input bg-background p-3">{["Membership question", "Trip planning", "Partner with us", "Education initiative", "Other question"].map(option => <option key={option}>{option}</option>)}</select></label>
-    <label className="grid gap-2 text-sm font-semibold">Your message<textarea required rows={6} value={message} onChange={event => { setMessage(event.target.value); setStatus(""); }} className="rounded-md border border-input bg-background p-3 font-normal" /></label>
-    <Button type="submit">{status.startsWith("Enquiry copied") ? <Check /> : <Copy />}Copy enquiry</Button><p role="status" className="text-sm text-muted-foreground">{status}</p>
-  </form></section></main>;
+  return <main><PageIntro eyebrow="Jamaica Explorer · Travel & concierge" title="Let’s plan your Jamaica"><p>A waterfall adventure, a villa escape or dinner with a view. Send your plans and start a conversation with our concierge.</p></PageIntro>
+    <section className="mx-auto grid max-w-6xl gap-12 px-6 py-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div><p className="text-xs font-bold uppercase text-primary">Booking enquiries open</p><h2 className="mt-3 text-3xl font-bold">Your trip. A little local help.</h2><p className="mt-4 text-muted-foreground">AI and human trip-planning assistance is included with every membership. Enquire before joining, or ask for help with tours and reservations throughout your stay.</p>
+        <div className="mt-8 grid gap-6">{[[Compass, "Made around you", "Share your dates, interests, region and budget."], [CalendarCheck, "Tours, stays & reservations", "Get help coordinating your plans. Every booking needs provider confirmation."], [MessageCircle, "A community to discover with", "Confirmed members receive their offer book and WhatsApp concierge/community access. Invitations are not connected to this website yet."]].map(([Icon, title, copy]) => { const Symbol = Icon as typeof Compass; return <article key={String(title)} className="flex gap-4"><Symbol className="mt-1 size-6 shrink-0 text-primary" /><div><h3 className="text-xl font-bold">{String(title)}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{String(copy)}</p></div></article>; })}</div>
+        <p className="mt-8 border-t border-border pt-5 text-sm text-muted-foreground">This form accepts enquiries, not payments or confirmed reservations. Direct WhatsApp contact and live AI chat are not connected yet.</p>
+      </div><div><h2 className="mb-6 text-2xl font-bold">Send a booking enquiry</h2><EnquiryForm /></div>
+    </section></main>;
 }

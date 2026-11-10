@@ -5,6 +5,6 @@ export const faqs = [
   ["What comes with my membership?", "Your virtual card links to a coupon and offer book — digital, with a physical edition planned. Once your membership is confirmed, you'll be connected to our WhatsApp concierge, receive your book, and join our WhatsApp community of verified travelers and members."],
   ["Do I get help planning my trip?", "Yes — every membership includes AI and human assistance with trip planning. Our concierge helps you book tours, make reservations and plan your stay, so you're never on your own in Jamaica."],
   ["Where does the money go?", "Part proceeds from every pass support education in Jamaica."],
-  ["Can someone help me book?", "Explore our Tours and Places to Stay pages. Booking enquiries can be prepared now; our booking contact is not connected yet."],
+  ["Can someone help me book?", "Yes. Send a booking enquiry from our Contact, Concierge, Tours or Places to Stay pages. Your request is saved privately for the team to review; a reservation is only confirmed once provider availability and prices are agreed. Direct WhatsApp access and live AI chat are not connected to this website yet."],
 ];
 
