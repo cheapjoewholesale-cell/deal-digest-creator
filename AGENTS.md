@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Keep Leaflet in the lazily imported browser-only map module; shared page data must remain SSR-safe.
-- Keep tour and accommodation presentation in TripSections; enquiries remain client-only drafts until a real booking contact is connected.
+- Keep tour and accommodation presentation in TripSections; reuse EnquiryForm for booking and contact requests with shared Zod validation and a service-only atomic submission RPC, so requests are private and rate-limited.
 - Store virtual cards privately in Cloud; expose card data only through a PIN-verifying, paid-status-checking atomic activation RPC, so clients cannot issue or activate unpaid cards.
 - Hash issuance PINs with SHA-256 over normalized pass number plus colon plus PIN to match activation; never store or return plaintext PINs.
 - Keep reusable membership artwork in PassArtwork so previews and activated cards share one design without implying a payment-network affiliation.

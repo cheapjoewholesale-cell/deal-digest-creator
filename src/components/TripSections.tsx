@@ -1,16 +1,15 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, MapPin, Palmtree, Compass } from "lucide-react";
+import { ArrowUpRight, MapPin, Palmtree, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import tourImage from "@/assets/custom-tours.jpg";
 import stayImage from "@/assets/places-to-stay.jpg";
+import { EnquiryForm } from "@/components/EnquiryForm";
 
 export function TripSections({ only }: { only?: "tours" | "stays" }) {
   const [request, setRequest] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [details, setDetails] = useState({ dates: "", guests: "", preferences: "" });
-  const enquiry = `Jamaica Explorer — ${request}\nTravel dates: ${details.dates}\nGuests: ${details.guests}\nPreferences: ${details.preferences}`;
-  const openRequest = (kind: string) => { setRequest(kind); setCopied(false); };
+  const [requestKind, setRequestKind] = useState<"Custom tour" | "Places to stay">("Custom tour");
+  const openRequest = (interest: string, kind: "Custom tour" | "Places to stay") => { setRequestKind(kind); setRequest(interest); };
 
   return <>
     {only !== "stays" && <section id="tours" className="bg-background py-20">
@@ -29,7 +28,7 @@ export function TripSections({ only }: { only?: "tours" | "stays" }) {
             ["Coast & easy-going days", "Beach time, scenic stops and room to linger. A gentler itinerary for your own group."],
           ].map(([name = "Custom tour", copy]) => <article key={name} className="rounded-lg border border-border bg-card p-6">
             <Compass className="size-6 text-primary" /><h3 className="mt-4 text-2xl font-bold">{name}</h3><p className="mt-3 text-muted-foreground">{copy}</p>
-            <Button variant="link" className="mt-4 h-auto whitespace-normal px-0 text-left" onClick={() => openRequest(name)}>Plan this tour <ArrowUpRight /></Button>
+            <Button variant="link" className="mt-4 h-auto whitespace-normal px-0 text-left" onClick={() => openRequest(name, "Custom tour")}>Enquire about this tour <ArrowUpRight /></Button>
           </article>)}
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Custom tours are separate from the pass. Prices, transport and availability must be confirmed before booking.</p>
@@ -52,25 +51,16 @@ export function TripSections({ only }: { only?: "tours" | "stays" }) {
           ].map(([name = "Places to stay", tagline, area, copy]) => <article key={name} className="rounded-lg border border-border bg-card p-6">
             <Palmtree className="size-6 text-primary" /><p className="mt-4 text-xs font-semibold uppercase text-muted-foreground">{tagline}</p><h3 className="mt-2 text-2xl font-bold">{name}</h3>
             <p className="mt-3 flex items-center gap-2 text-sm text-primary"><MapPin className="size-4 shrink-0" />{area}</p><p className="mt-3 text-muted-foreground">{copy}</p>
-            <Button variant="link" className="mt-4 h-auto whitespace-normal px-0 text-left" onClick={() => openRequest(name)}>Prepare a stay enquiry <ArrowUpRight /></Button>
+            <Button variant="link" className="mt-4 h-auto whitespace-normal px-0 text-left" onClick={() => openRequest(name, "Places to stay")}>Enquire about a stay <ArrowUpRight /></Button>
           </article>)}
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Property listings are coming soon. No accommodation rates, availability or pass discounts are confirmed.</p>
       </div>
     </section>}
     <Dialog open={request !== null} onOpenChange={(open) => { if (!open) setRequest(null); }}>
-      <DialogContent className="max-h-[90svh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg">
-        <DialogHeader><DialogTitle>{request}</DialogTitle><DialogDescription>Prepare your enquiry. Nothing is sent or booked; our contact details are not yet connected.</DialogDescription></DialogHeader>
-        <form className="grid gap-4" onSubmit={async (event) => {
-          event.preventDefault();
-          try { await navigator.clipboard.writeText(enquiry); setCopied(true); } catch { setCopied(false); }
-        }}>
-          <label className="grid gap-2 text-sm font-semibold">Travel dates<input required value={details.dates} onChange={(e) => { setCopied(false); setDetails({ ...details, dates: e.target.value }); }} placeholder="e.g. 10–17 January 2027" className="rounded-md border border-input bg-background px-3 py-2 font-normal" /></label>
-          <label className="grid gap-2 text-sm font-semibold">Number of guests<input required type="number" min="1" value={details.guests} onChange={(e) => { setCopied(false); setDetails({ ...details, guests: e.target.value }); }} className="rounded-md border border-input bg-background px-3 py-2 font-normal" /></label>
-          <label className="grid gap-2 text-sm font-semibold">Preferences & budget<textarea required rows={3} value={details.preferences} onChange={(e) => { setCopied(false); setDetails({ ...details, preferences: e.target.value }); }} className="rounded-md border border-input bg-background px-3 py-2 font-normal" /></label>
-          <Button type="submit">{copied ? <Check /> : <Copy />}{copied ? "Enquiry copied" : "Copy enquiry"}</Button>
-          <p aria-live="polite" className="text-xs text-muted-foreground">{copied ? "Your enquiry is copied, not sent. Keep it until contact details are available." : "Keep a copy of your trip details for your booking enquiry."}</p>
-        </form>
+      <DialogContent className="max-h-[90svh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg sm:max-w-2xl">
+        <DialogHeader><DialogTitle>{request}</DialogTitle><DialogDescription>Send your plans to Jamaica Explorer. Our concierge helps with tours, stays and reservations; provider availability and prices must be confirmed.</DialogDescription></DialogHeader>
+        <EnquiryForm key={request} kind={requestKind} interest={request || ""} />
       </DialogContent>
     </Dialog>
   </>;
