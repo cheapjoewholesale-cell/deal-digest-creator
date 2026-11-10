@@ -1,4 +1,8 @@
 # Website updates
+- [ ] Replace copy-only tour, stay and contact drafts with private stored booking enquiries.
+- [ ] Highlight concierge across navigation, home, membership and the concierge page; refresh positioning without changing the established name.
+- [ ] Verify enquiry submission, privacy, page metadata and desktop/mobile layouts.
+- [ ] Launch dependencies: owner email/domain, WhatsApp details, checkout and verified offers/legal policies need owner input.
 - [x] Expand illustrative offers across six Jamaica regions with combined region/category filters.
 - [x] Verify regional map framing, selection, savings and desktop/mobile layouts.
 - [x] Add dedicated discovery, offers, membership, activation, tours, stays, concierge, about, FAQ, contact and policy pages.

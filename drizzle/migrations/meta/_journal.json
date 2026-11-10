@@ -15,6 +15,13 @@
       "when": 1792215531073,
       "tag": "0001_cap_winter_pass_expiry",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794290698490,
+      "tag": "0002_booking_enquiries",
+      "breakpoints": true
     }
   ]
 }
